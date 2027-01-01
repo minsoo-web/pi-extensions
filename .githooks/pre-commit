@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+if ! git diff --cached --quiet -- packages/response-ui && [ -f packages/response-ui/package.json ]; then
+  npm test --workspace packages/response-ui
+fi
